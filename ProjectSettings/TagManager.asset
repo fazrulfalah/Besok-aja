@@ -44,6 +44,9 @@ TagManager:
   - name: Background
     uniqueID: 2401240535
     locked: 0
+  - name: Item
+    uniqueID: 481718355
+    locked: 0
   - name: Player
     uniqueID: 2599551617
     locked: 0
