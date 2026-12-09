@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections;
 using System.Collections;
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -20,6 +21,12 @@ public class DialogueManager : MonoBehaviour
     [Header("Efek ketik")]
     [Tooltip("Jeda per huruf (detik). Isi 0 untuk langsung tampil semua.")]
     [SerializeField] private float typeSpeed = 0.03f;
+
+    [Header("Suara ketik (lewat AudioManager)")]
+    [Tooltip("Suara pendek yang berbunyi saat huruf muncul")]
+    [SerializeField] private AudioClip typingSound;
+    [Tooltip("Bunyi tiap berapa huruf. 1 = tiap huruf, 2 = tiap 2 huruf.")]
+    [SerializeField] private int soundEveryNLetters = 2;
 
     private string[] lines;
     private int index;
@@ -104,10 +111,23 @@ public class DialogueManager : MonoBehaviour
     {
         isTyping = true;
         dialogueText.text = "";
+        int letterCount = 0;
 
         foreach (char c in line)
         {
             dialogueText.text += c;
+
+            // Suara ketik lewat AudioManager (spasi tidak dihitung)
+            if (typingSound != null && AudioManager.Instance != null && !char.IsWhiteSpace(c))
+            {
+                letterCount++;
+
+                if (letterCount % Mathf.Max(1, soundEveryNLetters) == 0)
+                {
+                    AudioManager.Instance.PlaySFX(typingSound);
+                }
+            }
+
             yield return new WaitForSeconds(typeSpeed);
         }
 
